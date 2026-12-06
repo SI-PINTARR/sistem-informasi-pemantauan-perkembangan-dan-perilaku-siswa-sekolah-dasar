@@ -19,8 +19,9 @@ try {
   keluar(500, 'Koneksi database gagal. Cek MySQL di XAMPP.');
 }
 
-function wajib_login() {
+function wajib_login($peran = null) {
   if (empty($_SESSION['id_pengguna'])) keluar(401, 'Belum login.');
+  if ($peran && ($_SESSION['peran'] ?? '') !== $peran) keluar(403, 'Akses ditolak.');
 }
 
 function input() {

@@ -1,6 +1,6 @@
 <?php
 require 'koneksi.php';
-wajib_login();
+wajib_login('Guru');
 $in = input();
 $id = (int)($in['id_siswa'] ?? 0);
 $st = $in['status'] ?? '';
