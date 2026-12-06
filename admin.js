@@ -1,0 +1,71 @@
+P.trash='<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>';
+P.search='<circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/>';
+P.back='<path d="M19 12H5M11 6l-6 6 6 6"/>';
+var A={tab:'home',sub:null,q:'',f:'Semua',D:null,siswa:[],guru:[],akun:[],kelas:[],row:null,sg:'L',pr:'Guru',on:1};
+var AT={home:'Beranda',siswa:'Kelola Data Siswa',guru:'Data Guru',akun:'Akun Pengguna',lap:'Cetak Laporan'};
+function am(a,d){return api('api/admin.php?aksi='+a,d)}
+function $(id){return document.getElementById(id)}
+function val(id){var e=$(id);return e?e.value.trim():''}
+function pilih(t){t.parentNode.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b===t)})}
+function rel(w){return new Date(String(w).replace(' ','T')).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}
+function muatAdmin(){return am('ringkas').then(function(d){A.D=d;A.tab='home';A.sub=null;S.peran='Admin';S.view='main';render()})}
+function atab(t){A.tab=t;A.sub=null;A.row=null;A.q='';A.f='Semua';render();
+ Promise.all([am('kelas'),am(t=='home'?'ringkas':t=='lap'?'siswa':t)]).then(function(r){A.kelas=r[0].kelas;var d=r[1];if(t=='home')A.D=d;else if(t=='lap')A.siswa=d.siswa;else A[t]=d[t];render()}).catch(err)}
+function ahd(t){return '<div class="hd"><h2>'+t+'<span class="bdg">Admin</span></h2><button class="ib av" data-m="prof" aria-label="Profil">'+ic('user')+'</button></div>'}
+function fhd(t){return '<div class="hd"><button class="bk" data-m="back" aria-label="Kembali">'+ic('back')+'</button><h2>'+t+'</h2><span class="bdg">Admin</span></div>'}
+function aNav(){var n=[['home','Beranda','home'],['siswa','Siswa','users'],['guru','Guru','cap'],['akun','Akun','user'],['lap','Laporan','print']];
+ return '<div class="nav">'+n.map(function(x){return '<button class="'+(A.tab==x[0]?'on':'')+'" data-m="tab" data-v="'+x[0]+'">'+ic(x[2])+x[1]+'</button>'}).join('')+'</div>'}
+function chips(l){return '<div class="ch">'+l.map(function(x){var s=A.tab=='siswa';return '<button data-m="f" data-v="'+esc(x)+'" class="'+(A.f==x?'on':'')+'">'+(x=='Semua'?(s?'Semua kelas':'Semua'):(s?'Kelas '+esc(x):esc(x)))+'</button>'}).join('')+'</div>'}
+function empty(t){return '<p style="color:var(--mut)">'+t+'</p>'}
+function aHome(){var D=A.D;if(!D)return empty('Memuat...');
+ var m=[['siswa','users','Data Siswa','Tambah, ubah, hapus'],['guru','cap','Data Guru','Identitas guru'],['akun','user','Akun Pengguna','Atur akses masuk'],['lap','print','Laporan','Lihat dan cetak']];
+ return '<div class="hi"><div><h1>Halo, '+esc(D.nama)+'!<span class="bdg">Admin</span></h1><p style="max-width:none">UPT SDN 01 Negeri Mulyo</p></div></div>'+
+ '<div class="st3"><div class="cd"><small>Siswa</small><b>'+D.siswa+'</b></div><div class="cd"><small>Guru</small><b>'+D.guru+'</b></div><div class="cd"><small>Akun aktif</small><b style="color:var(--ok)">'+D.akun_aktif+'</b></div></div>'+
+ '<div class="gr">'+m.map(function(x){return '<button class="mc" data-m="tab" data-v="'+x[0]+'"><div class="mi">'+ic(x[1])+'</div><div><b>'+x[2]+'</b><span>'+x[3]+'</span></div></button>'}).join('')+'</div>'+
+ '<div class="cd"><h3 style="margin-bottom:8px">Aktivitas terakhir</h3>'+(D.aktivitas.length?D.aktivitas.map(function(x){return '<div style="padding:8px 0;border-top:1px solid var(--line)"><b style="font-weight:500;font-size:13px">'+esc(x.teks)+'</b><div style="font-size:11px;color:var(--mut)">'+rel(x.waktu)+'</div></div>'}).join(''):empty('Belum ada aktivitas.'))+'</div>'}
+function rSiswa(){var q=A.q.toLowerCase();var l=A.siswa.filter(function(s){return (A.f=='Semua'||s.nama_kelas==A.f)&&s.nama_siswa.toLowerCase().indexOf(q)>-1});
+ return l.length?l.map(function(s){return '<div class="li"><div class="pa">'+esc(s.nama_siswa[0])+'</div><div class="t"><b>'+esc(s.nama_siswa)+'</b><span>'+(s.nama_kelas?'Kelas '+esc(s.nama_kelas):'Tanpa kelas')+' · '+(s.jenis_kelamin=='L'?'Laki-laki':'Perempuan')+'</span></div><button class="rb" data-m="es" data-v="'+s.id_siswa+'" aria-label="Ubah">'+ic('edit')+'</button><button class="rb d" data-m="ds" data-v="'+s.id_siswa+'" aria-label="Hapus">'+ic('trash')+'</button></div>'}).join(''):empty('Tidak ada siswa.')}
+function aSiswa(){return '<div class="ft2" style="margin:0 0 14px"><button class="btn" data-m="ns" style="margin:0">+ Tambah siswa</button><button class="bt2" data-m="kl">Kelola kelas</button></div><div class="sr">'+ic('search')+'<input class="in" id="aq" placeholder="Cari nama siswa" value="'+esc(A.q)+'"></div>'+chips(['Semua'].concat(A.kelas.map(function(k){return k.nama_kelas})))+'<div id="lst">'+rSiswa()+'</div>'}
+function fSiswa(){var r=A.row||{};return '<div class="cd"><div class="fl">Nama lengkap</div><input class="in" id="fn" placeholder="Contoh: Fajar Nugroho" value="'+esc(r.nama_siswa||'')+'"><div class="er" id="e_fn"></div><div class="fl">Jenis kelamin</div><div class="seg2"><button data-m="sg" data-v="L" class="'+(A.sg=='L'?'on':'')+'">Laki-laki</button><button data-m="sg" data-v="P" class="'+(A.sg=='P'?'on':'')+'">Perempuan</button></div><div class="fl">Tanggal lahir</div><input class="in" id="ft" type="date" value="'+esc(r.tanggal_lahir||'')+'"><div class="fl">Alamat</div><textarea class="in ta" id="fa" placeholder="Jl. Merdeka No. 12, Negeri Mulyo">'+esc(r.alamat||'')+'</textarea><div class="fl">Kelas</div><select id="fk"><option value="">Tanpa kelas</option>'+A.kelas.map(function(k){return '<option value="'+k.id_kelas+'"'+(r.id_kelas==k.id_kelas?' selected':'')+'>Kelas '+esc(k.nama_kelas)+'</option>'}).join('')+'</select></div><div class="ft2"><button class="bt2" data-m="back">Batal</button><button class="bt1" data-m="ss">Simpan</button></div>'}
+function fGuru(){var r=A.row||{};return '<div class="cd" id="fg"><h3 style="margin-bottom:8px">'+(r.id_guru?'Ubah':'Form')+' Data Guru</h3><div class="fl">Nama lengkap</div><input class="in" id="gn" placeholder="Contoh: Dewi Kartika, S.Pd." value="'+esc(r.nama||'')+'"><div class="fl">NIP</div><input class="in" id="gp" inputmode="numeric" placeholder="198705122014032001" value="'+esc(r.nip||'')+'"><div class="fl">Email</div><input class="in" id="ge" type="email" placeholder="dewi.kartika@sdn01mulyo.sch.id" value="'+esc(r.email||'')+'"><div class="fl">Wali kelas</div><select id="gk"><option value="">Tanpa wali kelas</option>'+A.kelas.map(function(k){return '<option value="'+k.id_kelas+'"'+(r.id_kelas==k.id_kelas?' selected':'')+'>Kelas '+esc(k.nama_kelas)+'</option>'}).join('')+'</select><div class="er" id="e_g"></div><div class="ft2"><button class="bt2" data-m="back">Batal</button><button class="bt1" data-m="sg2">Simpan</button></div></div>'}
+function aGuru(){return '<button class="btn" data-m="ng" style="margin:0 0 14px">+ Tambah guru</button>'+(A.guru.length?A.guru.map(function(g){return '<div class="li"><div class="pa">'+esc(g.nama[0])+'</div><div class="t"><b>'+esc(g.nama)+'</b><span>NIP '+esc(g.nip||'-')+'</span><span style="display:block;color:var(--red)">'+(g.nama_kelas?'Wali kelas '+esc(g.nama_kelas):'Belum jadi wali kelas')+'</span></div><button class="rb" data-m="eg" data-v="'+g.id_guru+'" aria-label="Ubah">'+ic('edit')+'</button><button class="rb d" data-m="dg" data-v="'+g.id_guru+'" aria-label="Hapus">'+ic('trash')+'</button></div>'}).join(''):empty('Belum ada guru.'))+(A.sub=='fg'?fGuru():'')}
+function stat(on){return on?'background:#e7f5ec;color:#1f7a45':''}
+function rAkun(){var q=A.q.toLowerCase();var l=A.akun.filter(function(a){return (A.f=='Semua'||a.peran==A.f)&&(a.nama+' '+a.username).toLowerCase().indexOf(q)>-1});
+ return l.length?l.map(function(a){var on=+a.status_akun;return '<div class="cd" style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div><b>'+esc(a.nama)+'</b> <span class="tag'+(a.peran=='Admin'?'':' w')+'">'+a.peran+'</span><div style="font-size:12px;color:var(--mut);margin-top:4px">@'+esc(a.username)+'</div></div><button class="tag" data-m="as" data-v="'+a.id_pengguna+'" style="'+stat(on)+'">'+(on?'Aktif':'Nonaktif')+'</button></div><div style="display:flex;gap:8px;margin-top:10px"><button class="pw" style="margin:0;flex:1" data-m="rs" data-v="'+a.id_pengguna+'">Reset kata sandi</button><button class="rb" data-m="ea" data-v="'+a.id_pengguna+'" aria-label="Ubah">'+ic('edit')+'</button><button class="rb d" data-m="da" data-v="'+a.id_pengguna+'" aria-label="Hapus">'+ic('trash')+'</button></div></div>'}).join(''):empty('Tidak ada akun.')}
+function aAkun(){return '<button class="btn" data-m="na" style="margin:0 0 14px">+ Tambah akun</button><div class="sr">'+ic('search')+'<input class="in" id="aq" placeholder="Cari nama atau pengguna" value="'+esc(A.q)+'"></div>'+chips(['Semua','Guru','Admin'])+'<div id="lst">'+rAkun()+'</div>'}
+function fAkun(){return '<div class="cd"><div class="fl">Nama</div><input class="in" id="kn" placeholder="Contoh: Bu Dewi"><div class="fl">Nama pengguna</div><input class="in" id="ku" autocomplete="off"><div class="er" id="e_ku"></div><div class="fl">Kata sandi</div><input class="in" id="kp" type="password" placeholder="Minimal 8 karakter" autocomplete="new-password"><div class="er" id="e_kp"></div><div class="fl">Peran</div><div class="seg2">'+['Guru','Admin'].map(function(r){return '<button data-m="pr" data-v="'+r+'" class="'+(A.pr==r?'on':'')+'">'+r+'</button>'}).join('')+'</div><div style="display:flex;justify-content:space-between;align-items:center"><div><b style="font-size:13px">Status akun</b><div style="font-size:11px;color:var(--mut)">Izinkan pengguna masuk ke aplikasi</div></div><button class="tag" data-m="on" style="'+stat(A.on)+'">'+(A.on?'Aktif':'Nonaktif')+'</button></div></div><div class="ft2"><button class="bt2" data-m="back">Batal</button><button class="bt1" data-m="sa">Simpan akun</button></div>'}
+function aLap(){return '<p style="color:var(--mut);margin-bottom:12px">Pilih siswa untuk mencetak laporan.</p>'+(A.siswa.length?A.siswa.map(function(s){return '<div class="li"><div class="pa">'+esc(s.nama_siswa[0])+'</div><div class="t"><b>'+esc(s.nama_siswa)+'</b><span>'+(s.nama_kelas?'Kelas '+esc(s.nama_kelas):'Tanpa kelas')+'</span></div><button class="tag w" data-a="prn" data-v="'+s.id_siswa+'">Cetak</button></div>'}).join(''):empty('Belum ada siswa.'))}
+function adminShell(){var b,h;
+ if(A.sub=='fs'){h=fhd((A.row?'Ubah':'Tambah')+' Siswa');b=fSiswa()}
+ else if(A.sub=='fa'){h=fhd('Tambah Akun');b=fAkun()}
+ else{h=ahd(AT[A.tab]);b={home:aHome,siswa:aSiswa,guru:aGuru,akun:aAkun,lap:aLap}[A.tab]()}
+ return h+'<div class="main t-a'+A.tab+'">'+b+'</div>'+aNav()}
+function konfirm(j,p,tb,m,v){sheet('<h3>'+j+'</h3><p>'+p+'</p><div class="ft2"><button class="bt2" data-a="x">Batal</button><button class="bt1" data-m="'+m+'" data-v="'+(v||'')+'">'+tb+'</button></div>')}
+function sandi(j,u,s){sheet('<h3>'+j+'</h3><p>'+(u?'Nama pengguna: <b>'+esc(u)+'</b><br>':'')+'Kata sandi sementara: <b>'+esc(s)+'</b></p><p>Berikan ke pengguna. Catat sekarang, sandi ini tidak ditampilkan lagi.</p><button class="btn" data-a="x" style="margin-top:0">Mengerti</button>')}
+function cari(id,msg){var e=$(id);if(e)e.textContent=msg}
+document.addEventListener('input',function(e){if(e.target.id=='aq'){A.q=e.target.value;var l=$('lst');if(l)l.innerHTML=A.tab=='akun'?rAkun():rSiswa()}});
+document.addEventListener('click',function(e){var t=e.target.closest('[data-m]');if(!t)return;var m=t.dataset.m,v=t.dataset.v;
+ if(m=='tab'){closeSheet();atab(v)}
+ else if(m=='back'){A.sub=null;A.row=null;render()}
+ else if(m=='f'){A.f=v;render()}
+ else if(m=='prof')sheet('<h3>'+esc(A.D?A.D.nama:'Admin')+'</h3><p>Administrator sekolah</p><button class="btn" data-m="kel" style="margin-top:0">Keluar</button>');
+ else if(m=='kel')konfirm('Keluar dari akun?','Anda perlu masuk lagi untuk memakai aplikasi.','Ya, keluar','kel2');
+ else if(m=='kel2'){closeSheet();api('api/logout.php',{}).then(function(){S.view='login';S.peran='Guru';A.D=null;render()}).catch(err)}
+ else if(m=='ns'){A.row=null;A.sg='L';A.sub='fs';render()}
+ else if(m=='es'){A.row=A.siswa.filter(function(s){return s.id_siswa==v})[0];A.sg=A.row.jenis_kelamin;A.sub='fs';render()}
+ else if(m=='sg'||m=='pr'){if(m=='sg')A.sg=v;else A.pr=v;pilih(t)}
+ else if(m=='ss'){if(!val('fn')){cari('e_fn','Nama lengkap wajib diisi');return}cari('e_fn','');
+  am('siswa_simpan',{id:A.row?A.row.id_siswa:0,nama:val('fn'),jk:A.sg,tgl:val('ft'),alamat:val('fa'),kelas:val('fk')}).then(function(){toast('Data siswa tersimpan');atab('siswa')}).catch(function(x){toast(x.message)})}
+ else if(m=='ds')konfirm('Hapus data siswa ini?','Data nilai, kehadiran, tugas, dan perilaku siswa juga akan ikut terhapus.','Ya, hapus','ds2',v);
+ else if(m=='ds2'){closeSheet();am('siswa_hapus',{id:v}).then(function(){toast('Data siswa dihapus');atab('siswa')}).catch(err)}
+ else if(m=='ng'||m=='eg'){A.row=m=='eg'?A.guru.filter(function(g){return g.id_guru==v})[0]:null;A.sub='fg';render();$('fg').scrollIntoView({behavior:'smooth'})}
+ else if(m=='sg2'){am('guru_simpan',{id:A.row?A.row.id_guru:0,nama:val('gn'),nip:val('gp'),email:val('ge'),kelas:val('gk')}).then(function(d){toast('Data guru tersimpan');atab('guru');if(d.sandi)sandi('Akun guru dibuat',d.username,d.sandi)}).catch(function(x){cari('e_g',x.message)})}
+ else if(m=='dg')konfirm('Hapus data guru ini?','Akun masuk guru juga ikut dihapus.','Ya, hapus','dg2',v);
+ else if(m=='dg2'){closeSheet();am('guru_hapus',{id:v}).then(function(){toast('Data guru dihapus');atab('guru')}).catch(err)}
+ else if(m=='na'){A.pr='Guru';A.on=1;A.sub='fa';render()}
+ else if(m=='on'){A.on=A.on?0:1;t.textContent=A.on?'Aktif':'Nonaktif';t.style.cssText=stat(A.on)}
+ else if(m=='sa'){am('akun_simpan',{nama:val('kn'),username:val('ku'),sandi:$('kp').value,peran:A.pr,aktif:A.on}).then(function(){toast('Akun dibuat');atab('akun')}).catch(function(x){cari('e_ku','');cari('e_kp','');if(/^Nama pengguna/.test(x.message))cari('e_ku',x.message);else if(/sandi/.test(x.message))cari('e_kp',x.message);else toast(x.message)})}
+ else if(m=='as')am('akun_status',{id:v}).then(function(){atab('akun')}).catch(err);
+ else if(m=='rs')konfirm('Reset kata sandi akun ini?','Kata sandi sementara akan dibuat dan dapat langsung diberikan ke pengguna.','Ya, reset','rs2',v);
+ else if(m=='rs2'){closeSheet();am('akun_reset',{id:v}).then(function(d){sandi('Kata sandi baru',null,d.sandi)}).catch(err)}
+});
