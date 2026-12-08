@@ -103,14 +103,12 @@ si-pintar/
 
 | Catat Harian (CRUD) | Beranda Admin |
 | :---: | :---: |
-| ![Catat Harian](<img width="1879" height="919" alt="image" src="https://github.com/user-attachments/assets/901374e1-98c3-4a68-9973-d8ab2e908655" />
-) | ![Beranda Admin](![Uploading image.png…]()
-) |
+|<img width="1879" height="919" alt="image" src="https://github.com/user-attachments/assets/901374e1-98c3-4a68-9973-d8ab2e908655" />|<img width="1920" height="893" alt="image" src="https://github.com/user-attachments/assets/73a43c84-3e3f-444a-88d5-df6120d096d4" />
+|
 
 | Cetak Laporan |
 | :---: |
-| ![Cetak Laporan](<img width="1920" height="906" alt="image" src="https://github.com/user-attachments/assets/291f34ac-055a-4af5-943d-e68aaed24f3f" />
-) |
+|<img width="1920" height="906" alt="image" src="https://github.com/user-attachments/assets/291f34ac-055a-4af5-943d-e68aaed24f3f" />|
 
 ---
 
