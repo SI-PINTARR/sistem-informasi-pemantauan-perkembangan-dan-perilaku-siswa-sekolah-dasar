@@ -1,6 +1,6 @@
 <?php
 require 'koneksi.php';
-wajib_login();
+wajib_login('Guru');
 $k = $_SESSION['id_kelas'];
 $u = $_SESSION['id_pengguna'];
 $kelas = null; $kh = ['tanggal' => null, 'hadir' => 0, 'total' => 0];

@@ -1,8 +1,9 @@
--- Data contoh untuk uji coba. Login: username "sari" (atau NIP 198501012010), sandi "guru123"
+-- Data contoh. Guru: bu.sari / guru123 (atau NIP 198501012010). Admin: pak.rudi / adminsdn01
 USE db_pemantauan_siswa;
 
-INSERT INTO pengguna (nama, username, password, peran) VALUES ('Bu Sari', 'sari', '$2y$10$kfdmGfODJQ9ZaimYbZAsY.O7fswrKn7iTrtsiv9CHqDWBV6.GcBYi', 'Guru');
+INSERT INTO pengguna (nama, username, password, peran) VALUES ('Bu Sari', 'bu.sari', '$2y$10$kfdmGfODJQ9ZaimYbZAsY.O7fswrKn7iTrtsiv9CHqDWBV6.GcBYi', 'Guru');
 SET @p = LAST_INSERT_ID();
+INSERT INTO pengguna (nama, username, password, peran) VALUES ('Pak Rudi', 'pak.rudi', '$2y$10$rNrcfRzJZMWwKWhN2mkWLe2AzgA2Pf8evJjYBBfJd5yaM8zMC6Wzu', 'Admin');
 INSERT INTO guru (id_pengguna, nip, email) VALUES (@p, '198501012010', 'sari@sipintar.sch.id');
 SET @g = LAST_INSERT_ID();
 INSERT INTO kelas (nama_kelas, tingkat, tahun_ajaran, id_guru) VALUES ('4A', 4, '2026/2027', @g);
