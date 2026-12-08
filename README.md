@@ -99,9 +99,7 @@ si-pintar/
 
 | Halaman Login | Beranda Guru |
 | :---: | :---: |
-| ![Halaman Login](<img width="714" height="772" alt="image" src="https://github.com/user-attachments/assets/99a772d6-cfff-41f5-8bfc-09ff9d5e90de" />
-) | ![Beranda Guru](<img width="1920" height="895" alt="image" src="https://github.com/user-attachments/assets/945fc0ce-d1e2-40ad-97a4-fe3ccf68bf81" />
-) |
+|<img width="714" height="772" alt="image" src="https://github.com/user-attachments/assets/99a772d6-cfff-41f5-8bfc-09ff9d5e90de" />|<img width="1920" height="895" alt="image" src="https://github.com/user-attachments/assets/945fc0ce-d1e2-40ad-97a4-fe3ccf68bf81" />|
 
 | Catat Harian (CRUD) | Beranda Admin |
 | :---: | :---: |
