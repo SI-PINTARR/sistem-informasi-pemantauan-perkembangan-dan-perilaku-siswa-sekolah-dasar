@@ -1,6 +1,6 @@
 # SI-PINTAR — Sistem Informasi Pemantauan Perkembangan dan Perilaku Siswa SD
 
-**SI-PINTAR** adalah sistem informasi berbasis web untuk mendukung administrasi sekolah dasar (UPT SDN 01 Negeri Mulyo) dalam memantau kehadiran, nilai akademik, tugas, serta catatan perilaku siswa secara terstruktur, sekaligus menyediakan laporan perkembangan siswa untuk orang tua.
+**SI-PINTAR** adalah sistem informasi berbasis web untuk mendukung administrasi sekolah dasar dalam memantau kehadiran, nilai akademik, tugas, serta catatan perilaku siswa secara terstruktur, sekaligus menyediakan laporan perkembangan siswa untuk orang tua.
 
 Proyek ini dikembangkan untuk memenuhi Ujian Akhir Semester (UAS) mata kuliah **Administrasi Digital** (lanjutan dari mata kuliah Analisis dan Desain Sistem Informasi), Program Studi S-1 Pendidikan Teknologi Informasi, Universitas Lampung.
 
