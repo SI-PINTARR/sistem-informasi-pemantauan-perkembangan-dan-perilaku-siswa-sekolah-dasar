@@ -15,7 +15,7 @@ Aplikasi dapat diakses secara publik melalui:
 
 | Peran | Nama Pengguna / NIP | Kata Sandi |
 | :--- | :--- | :--- |
-| **Guru (Wali Kelas 4A)** | `bu.sari` atau `198501012010` | `guru123` |
+| **Guru (Wali Kelas 4A)** | `bu.sari` | `guru123` |
 | **Admin Sekolah** | `pak.rudi` | `adminsdn01` |
 
 ---
